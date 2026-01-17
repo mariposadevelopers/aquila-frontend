@@ -6,8 +6,8 @@ import PostDetailPage from '../pages/PostDetailPage.jsx'
 import CreatePage from '../pages/CreatePage.jsx'
 import { BrowserRouter } from 'react-router'
 import ProtectedRoute from '../shared/components/ProtectedRoute.jsx'
-import PostsList from '../features/posts/pages/PostsListPage.jsx'
 import PostsListPage from '../features/posts/pages/PostsListPage.jsx'
+import ChannelList from '../features/channels/pages/ChannelList.jsx'
 const App = () => {
   return (
     <BrowserRouter>
@@ -19,6 +19,7 @@ const App = () => {
           element={<ProtectedRoute><CreatePage/></ProtectedRoute>} />
         <Route path='/posts/:id' element={<PostDetailPage/>} />
         <Route path='/posts' element={<PostsListPage/>}/>
+        <Route path='/channels' element={<ChannelList/>}/>
       </Routes>
     </BrowserRouter>
   )
