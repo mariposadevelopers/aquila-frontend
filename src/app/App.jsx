@@ -8,6 +8,7 @@ import { BrowserRouter } from 'react-router'
 import ProtectedRoute from '../shared/components/ProtectedRoute.jsx'
 import PostsListPage from '../features/posts/pages/PostsListPage.jsx'
 import ChannelList from '../features/channels/pages/ChannelList.jsx'
+import ResearchList from '../features/research/pages/ResearchList.jsx'
 const App = () => {
   return (
     <BrowserRouter>
@@ -20,6 +21,7 @@ const App = () => {
         <Route path='/posts/:id' element={<PostDetailPage/>} />
         <Route path='/posts' element={<PostsListPage/>}/>
         <Route path='/channels' element={<ChannelList/>}/>
+        <Route path='/researchs' element={<ResearchList/>}/>
       </Routes>
     </BrowserRouter>
   )

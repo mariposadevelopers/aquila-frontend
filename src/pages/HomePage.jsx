@@ -6,11 +6,11 @@ import { useEffect, useState } from 'react'
 import DecorationSquaresItem from '../shared/components/ui/DecorationSquaresItem.jsx'
 import ChannelCard from '../shared/components/ChannelCard.jsx'
 import API_BASE_URL from '../config/apiConfig.js';
-import ResearchCard from '../features/research/components/ResearchCard.jsx'
+import ResearchCard from '../features/research/components/ui/ResearchCard.jsx'
 
 const HomePage = () => {
     const [posts, setPosts] = useState(false);
-
+    const [researches, setResearches] = useState([]);
     useEffect(() => {
         const fetchPosts = async () => {
             try {
@@ -21,7 +21,17 @@ const HomePage = () => {
             }
         }
 
+        const fetchResearch = async () => {
+            try {
+                const res = await axios.get(`${API_BASE_URL}/api/researchs`);
+                setResearches(res.data.reverse());
+            } catch (error) {
+                console.error('Error fetching researches:', error);
+            }
+        }
+
         fetchPosts();
+        fetchResearch();
     }, []);
 
 
@@ -54,7 +64,7 @@ const HomePage = () => {
                 <div className="mx-auto max-w-6xl p-4 mt-2">
                     {posts.length > 0 && (
                         <div className='flex flex-wrap gap-6 mt-7'>
-                            {posts.slice(0,4).map((post) => (
+                            {posts.slice(0, 4).map((post) => (
                                 <PostPreviewCard key={post._id} post={post} />
                             ))}
                         </div>
@@ -82,7 +92,7 @@ const HomePage = () => {
                 </div>
             </div>
             {/** Investigación */}
-            <div className='research-elements'>
+            <div className='research-elements py-1 m-3 lg:m-10'>
                 <div className='flex flex-col mx-auto max-w-6xl px-5 mt-6'>
                     <h2 className='font-clash text-2xl sm:text-3xl font-semibold'>
                         Investigación
@@ -92,12 +102,13 @@ const HomePage = () => {
                     </p>
                 </div>
                 <div className="mx-auto max-w-6xl p-4 mt-2">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-                        <ResearchCard
-                            researchName={"Dynamic response in non‑perpendicular stiff main directional rotors using coordinate transformation"}
-                            researchUrl={"https://scholar.google.es/citations?view_op=view_citation&hl=es&user=OUPhepkAAAAJ&citation_for_view=OUPhepkAAAAJ:Y0pCki6q_DkC"} />
-
-                    </div>
+                    {researches.length > 0 && (
+                        <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 mt-7'>
+                            {researches.slice(0, 4).map((research) => (
+                                <ResearchCard key={research._id} researchId={research._id} researchTitle={research.title} researchUrl={research.url} />
+                            ))}
+                        </div>
+                    )}
                 </div>
             </div>
         </div>

@@ -50,15 +50,15 @@ const Navbar = ({showCreatePostButton = true}) => {
               Canales
             </Link>
 
-            {isAuthenticated ? (
+            <Link className="font-clash p-1" to={"/researchs"}>
+              Investigaciones
+            </Link>
+
+            {isAuthenticated && (
               <Link onClick={() => {handleLogoutRequest()}}>
                 <li className="font-clash p-1 text-orange-500">Cerrar Sesión</li>
               </Link>
-            ) : (
-              <Link className="text-orange-500 p-1 font-clash" to="/login">
-                <li>Iniciar Sesión</li>
-              </Link>
-            )}
+            )} 
 
           </ul>
         </div>
